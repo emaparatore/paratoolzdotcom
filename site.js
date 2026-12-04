@@ -1,5 +1,5 @@
 const business = {
-  email: 'paratoolz.real@gmail.com',
+  email: 'info@paratoolz.com',
   vat: '12733240019',
   phone: '+39 3933318624',
   owner: 'Emanuele Paratore',
