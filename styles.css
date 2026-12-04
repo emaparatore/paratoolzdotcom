@@ -311,7 +311,12 @@ h1 span { color: var(--accent); }
 }
 
 @media (max-width: 40rem) {
-  .page { --mobile-header-height: 3.5rem; }
+  .page {
+    --mobile-header-height: 3.5rem;
+    --mobile-gutter: 1.5rem;
+    width: calc(100% - 2 * var(--mobile-gutter));
+    container-type: inline-size;
+  }
 
   .site-header {
     block-size: var(--mobile-header-height);
@@ -326,13 +331,15 @@ h1 span { color: var(--accent); }
   .globe { left: .55rem; width: .875rem; height: .875rem; }
 
   .hero {
+    --mobile-logo-width: 23rem;
+    --mobile-orbit-allowance: 1.125rem;
     flex: none;
-    block-size: calc(100svh - var(--mobile-header-height));
+    max-block-size: calc(100svh - var(--mobile-header-height));
     min-block-size: min-content;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(6rem, 1fr) auto;
-    gap: 1.25rem;
-    padding-block: 1.25rem 1rem;
+    grid-template-rows: minmax(6rem, min(100cqw, calc(1.1 * var(--mobile-logo-width) + var(--mobile-orbit-allowance)))) max-content;
+    gap: var(--mobile-gutter);
+    padding-block: var(--mobile-gutter);
   }
 
   .logo-frame {
@@ -349,10 +356,16 @@ h1 span { color: var(--accent); }
 
   .logo-artwork {
     /* Fit the full outer orbit and bolt into the space left by the intro. */
-    width: min(23rem, calc((100cqw - 1.125rem) / 1.1), calc((100cqh - 1.125rem) / 1.1));
+    width: min(var(--mobile-logo-width), calc((min(100cqw, 100cqh) - var(--mobile-orbit-allowance)) / 1.1));
   }
 
+  .intro h1 { font-size: clamp(3.2rem, 9.5vw, 3.5rem); }
+  .mission { font-size: 1.55rem; }
+  .description { font-size: 1.0625rem; }
+
   .contacts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contacts dt { font-size: .9375rem; }
+  .contacts dd { font-size: 1.0625rem; }
 }
 
 @media (width > 40rem) and (max-height: 34rem) {
