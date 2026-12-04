@@ -132,4 +132,4 @@ themeButton.addEventListener('click', () => {
 });
 
 systemTheme.addEventListener('change', syncTheme);
-document.querySelector('.preferences').hidden = false;
+document.querySelector('.site-header').hidden = false;
